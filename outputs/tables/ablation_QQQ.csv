@@ -1,0 +1,6 @@
+Variant,Strategy,CAGR,Volatility,Sharpe,MDD,Max_TUW,Calmar,Worst_20d,Final_Equity,Normal_Ratio,Warning_Ratio,Defense_Ratio,Recovery_Ratio
+DD only,Survival System,-0.0008,0.0629,0.02,-0.1505,1337,-0.01,-0.0777,0.991,0.6307,0.2159,0.0521,0.1013
+DD + TUW,Survival System,-0.0077,0.0589,-0.1,-0.1765,1366,-0.04,-0.0777,0.9186,0.5128,0.2061,0.1324,0.1486
+No Fragility,Survival System,-0.0077,0.0589,-0.1,-0.1765,1366,-0.04,-0.0777,0.9186,0.5128,0.2061,0.1324,0.1486
+Same-day Close Filter (look-ahead),Survival System,0.0095,0.0525,0.21,-0.1155,1337,0.08,-0.052,1.1089,0.3794,0.2962,0.1425,0.1819
+Full System,Survival System,-0.0039,0.0543,-0.04,-0.1645,1341,-0.02,-0.0705,0.9583,0.379,0.2966,0.1425,0.1819

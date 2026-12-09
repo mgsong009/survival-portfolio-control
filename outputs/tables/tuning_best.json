@@ -1,0 +1,7 @@
+{
+  "Score": -0.029364999999999992,
+  "CAGR_Test": 0.0015937499999999997,
+  "Sharpe_Test": -0.05249999999999998,
+  "MDD_Test": -0.0450125,
+  "Params_JSON": "{\"alpha.breakout_k\": 0.9960168466370878, \"alpha.momentum_ma_window\": 45, \"survival.fragility_window\": 10, \"state_threshold.defense_dd\": -0.2362130884544609, \"state_threshold.defense_tuw\": 100, \"risk_budget.defense\": 0.2752187305112156, \"risk_budget.recovery\": 0.5490538921022616}"
+}

@@ -1,0 +1,9 @@
+Strategy,Compare_To,Mean_Diff,P_Value,Method,N_Iter,Block_Size
+Buy&Hold,Survival System,0.0006524375529847982,0.0,permutation,2000,
+Trend Filter,Survival System,0.00028116395620078914,0.0015,permutation,2000,
+Vol Target,Survival System,0.0004406066717722671,0.0,permutation,2000,
+CPPI,Survival System,0.000593304189505849,0.0015,permutation,2000,
+Trailing Stop,Survival System,0.00037672326518577403,0.0025,permutation,2000,
+Fixed Rebalance,Survival System,0.00042567308473234544,0.0,permutation,2000,
+Alpha only,Survival System,1.3385242598707973e-05,0.649,permutation,2000,
+DD Rule,Survival System,4.0343137851419424e-05,0.206,permutation,2000,

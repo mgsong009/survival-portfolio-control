@@ -1,0 +1,147 @@
+project:
+  name: "Survival-State Driven Portfolio Control System"
+
+data:
+  symbols: ["SPY", "QQQ"]
+  start: "2015-01-01"
+  end: "2025-12-31"
+  split_dates:
+    - "2020-12-31"
+    - "2021-12-31"
+  walkforward:
+    train_years: 3
+    test_years: 1
+  sweep:
+    enabled: true
+    parameters:
+      - path: "survival.fragility_window"
+        values: [5, 10, 15, 20]
+      - path: "state_threshold.defense_dd"
+        values: [-0.10, -0.15, -0.20]
+      - path: "state_threshold.defense_tuw"
+        values: [40, 60, 90, 120]
+      - path: "risk_budget.defense"
+        values: [0.2, 0.3, 0.4, 0.5]
+      - path: "risk_budget.recovery"
+        values: [0.5, 0.6, 0.7, 0.8]
+      - path: "alpha.breakout_k"
+        values: [0.2, 0.3, 0.4, 0.5, 0.6, 0.7]
+      - path: "alpha.momentum_ma_window"
+        values: [5, 10, 20, 40, 60, 120]
+  price_source: "yfinance"
+  cache_dir: "outputs/data_cache"
+
+alpha:
+  breakout_k: 0.5
+  momentum_ma_window: 20
+  breakout_weight: 0.5
+  momentum_weight: 0.5
+  # true면 당일 종가를 보고 거래를 고르는 미래 정보 사용(look-ahead). 비교용으로만 켠다.
+  require_bullish_breakout_close: false
+
+portfolio:
+  initial_capital: 1.0
+  fee: 0.001
+  slippage: 0.0005
+  position_lag: 1
+  vol_cost_enabled: true
+  vol_cost_window: 20
+  vol_cost_multiplier: 1.0
+  vol_cost_min: 0.5
+  vol_cost_max: 3.0
+
+baseline:
+  trend_ma_window: 50
+  vol_target: 0.10
+  vol_window: 20
+  vol_max_leverage: 1.0
+  fixed_rebalance_weight: 0.6
+  cppi_floor: 0.8
+  cppi_multiplier: 3.0
+  trailing_stop_loss: 0.10
+  trailing_reentry_ma_window: 20
+
+survival:
+  fragility_window: 10
+  fragility_warmup_fill: 0.5
+  recovery_speed_window: 5
+  sequential_warmup_days: 30
+
+state_threshold:
+  defense_dd: -0.15
+  defense_tuw: 60
+  defense_fragile_dd: -0.06
+  defense_fg: 0.7
+  warning_dd: -0.05
+  warning_tuw: 30
+  warning_fg: 0.6
+  recovery_fg: 0.7
+  recovery_dd_ratio: 0.7
+  defense_exit_tuw: 30
+  max_defense_days: 120
+
+risk_budget:
+  normal: 1.0
+  warning: 0.6
+  defense: 0.2
+  recovery: 0.5
+
+metrics:
+  annualization_factor: 252
+
+significance:
+  enabled: true
+  method: "permutation"  # permutation | block_bootstrap
+  n_iter: 2000
+  block_size: 20
+  compare_to: "Survival System"
+  seed: 42
+
+tuning:
+  enabled: true
+  n_trials: 50
+  seed: 42
+  score_weights:
+    cagr: 0.4
+    sharpe: 0.4
+    mdd: 0.2
+  parameters:
+    - path: "alpha.breakout_k"
+      type: "float"
+      low: 0.2
+      high: 1.0
+    - path: "alpha.momentum_ma_window"
+      type: "int"
+      low: 10
+      high: 60
+      step: 5
+    - path: "survival.fragility_window"
+      type: "int"
+      low: 5
+      high: 30
+      step: 5
+    - path: "state_threshold.defense_dd"
+      type: "float"
+      low: -0.25
+      high: -0.05
+    - path: "state_threshold.defense_tuw"
+      type: "int"
+      low: 40
+      high: 120
+      step: 20
+    - path: "risk_budget.defense"
+      type: "float"
+      low: 0.2
+      high: 0.5
+    - path: "risk_budget.recovery"
+      type: "float"
+      low: 0.5
+      high: 0.8
+
+diagnostics:
+  enabled: true
+
+output:
+  figure_dir: "outputs/figures"
+  table_dir: "outputs/tables"
+  log_dir: "outputs/logs"

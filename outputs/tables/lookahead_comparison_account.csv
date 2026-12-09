@@ -1,0 +1,6 @@
+Strategy,CAGR_with_lookahead,MDD_with_lookahead,Sharpe_with_lookahead,CAGR_corrected,MDD_corrected,Sharpe_corrected
+Buy&Hold,0.1617,-0.3086,0.86,0.1617,-0.3086,0.86
+Vol Target,0.095,-0.1388,0.94,0.095,-0.1388,0.94
+Alpha only,0.2416,-0.0642,2.85,-0.0084,-0.1909,-0.1
+DD Rule,0.2264,-0.0528,2.77,-0.0108,-0.1325,-0.52
+Survival System,0.135,-0.0517,2.31,-0.0129,-0.1793,-0.27

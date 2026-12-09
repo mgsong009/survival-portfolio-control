@@ -1,0 +1,5 @@
+Scenario,Fee,Slippage,Strategy,CAGR,Volatility,Sharpe,MDD,Max_TUW,Calmar,Worst_20d,Final_Equity
+Low Cost,0.0005,0.00025,Survival System,0.0181,0.0547,0.35,-0.1012,1262,0.18,-0.0688,1.2172
+Base,0.001,0.0005,Survival System,-0.0039,0.0543,-0.04,-0.1645,1341,-0.02,-0.0705,0.9583
+2x Cost,0.002,0.001,Survival System,-0.0471,0.0535,-0.87,-0.4336,2761,-0.11,-0.0617,0.5892
+3x Cost,0.003,0.0015,Survival System,-0.0904,0.0533,-1.75,-0.6508,2761,-0.14,-0.0669,0.3537
